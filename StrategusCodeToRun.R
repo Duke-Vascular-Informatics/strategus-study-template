@@ -183,5 +183,22 @@ Strategus::execute(
 #
 # source("scripts/analysis/my_analysis.R")
 
+# ==============================================================================
+# POST-EXECUTE: report inputs
+# ==============================================================================
+# Writes output/report_inputs/, which the sibling <study>-report repo renders from.
+# TODO [STUDY]: set the PHYSICAL CDM schema and the study dates, add the study's own
+#   aggregate files in R/extract_report_inputs.R, then uncomment.
+#
+# source("R/extract_report_inputs.R")
+# extract_report_inputs(
+#   connectionDetails = connectionDetails,
+#   cdmDatabaseSchema = paste0(Sys.getenv("OMOP_DATABASE"), ".my_study_cdm"),
+#   databaseName      = databaseName,
+#   studyStart        = NULL,
+#   studyEnd          = NULL,
+#   minCellCount      = minCellCount
+# )
+
 message("[run] Complete. Results: ",
         file.path(outputLocation, databaseName, "strategusOutput"))

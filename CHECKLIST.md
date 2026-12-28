@@ -64,6 +64,18 @@ Read [docs/STRATEGUS_CONVENTIONS.md](docs/STRATEGUS_CONVENTIONS.md) before eithe
       including the post-`execute()` behavioural assertion
 - [ ] `Rscript scripts/render_cohort_sql.R`
 
+### 2a. Phenotype documentation (feeds the report's Supplementary Tables S2 and S3)
+Full instructions: [docs/PHENOTYPE_DOCUMENTATION.md](docs/PHENOTYPE_DOCUMENTATION.md)
+- [ ] Every phenotype has a catalog entry with an approved `clinical_definition`,
+      its ATLAS ids (`external_alignment`) and an `alignment_status`
+- [ ] The OHDSI Phenotype Library was searched for every phenotype:
+      `ohdsi_pl_checked` is set, and each related entry is in `ohdsi_pl_links`
+      with a `decision` and `decision_reason`
+- [ ] Concept sets used by a custom step or a hand-authored cohort are listed in
+      `inst/concept_sets.csv`
+- [ ] `Rscript scripts/build_code_lists.R` run and both output files committed;
+      re-run after any concept-set change or vocabulary reload
+
 ### 3. Specification
 - [ ] Every `TODO [STUDY]` in `CreateStrategusAnalysisSpecification.R` resolved
       (`grep -n "TODO \[STUDY\]" *.R`)
@@ -97,6 +109,8 @@ Read [docs/STRATEGUS_CONVENTIONS.md](docs/STRATEGUS_CONVENTIONS.md) before eithe
 - [ ] **Cohort counts sanity-checked against expectations, not just non-zero.**
       A count of 0, or one suspiciously close to the full cohort N, is the
       signature of a domain-span bug or a surviving placeholder
+- [ ] `R/extract_report_inputs.R` extended with the study's own aggregate files,
+      small cells suppressed before writing, and run after `Strategus::execute()`
 
 ### 5. Real run
 - [ ] IRB scope confirmed

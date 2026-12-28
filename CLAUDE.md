@@ -64,6 +64,13 @@ The short list, in the order they bite:
 | 0 | `scripts/render_cohort_sql.R` | circe JSON → `inst/sql/sql_server/*.sql`. Skips hand-authored SQL. |
 | 1 | `CreateStrategusAnalysisSpecification.R` | Builds `inst/<studyName>AnalysisSpecification.json`. Re-run after any change to `inst/` or module settings. |
 | 2 | `StrategusCodeToRun.R` | `Strategus::execute()` against the synthetic CDM overlay, then any post-execute repair and custom step. Fresh R session required. |
+| 3 | `R/extract_report_inputs.R` | Called at the end of step 2. Writes `output/report_inputs/`, the only thing the report repo reads. |
+| dev | `scripts/build_code_lists.R` | Lists the codes behind each concept set for the report's phenotype table. Re-run after any concept-set change. |
+
+**Phenotype documentation.** Every report carries S1 (source data), S2 (computable
+phenotypes, cross-referenced to ATLAS and published libraries) and S3 (cohort and
+variable definitions). Read `docs/PHENOTYPE_DOCUMENTATION.md` before adding or
+changing a phenotype: the catalog entry, code lists and report rows change together.
 
 ### Things that will bite you
 

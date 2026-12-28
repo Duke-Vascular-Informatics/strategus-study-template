@@ -354,6 +354,8 @@ Do **not** try to neutralise a PLP arm by passing `modelSettings = NULL` —
 | Cohort manifest + per-cohort rationale | `inst/Cohorts.csv` → `logic_description` |
 | Module settings | `CreateStrategusAnalysisSpecification.R` |
 | Verified concept sets, shared across studies | `../phenotype_library/catalog.yaml` |
+| Clinical definitions, ATLAS ids, published phenotypes compared | `../phenotype_library/catalog.yaml` (see `PHENOTYPE_DOCUMENTATION.md`) |
+| Codes behind each concept set, as published | `inst/phenotype_source_codes.csv`, built by `scripts/build_code_lists.R` |
 | Synthetic CDM datasets | `../synthetic_data/registry.yaml` |
 | Study-specific narrative metadata for a custom step/report | `config.R` + `study_params.yaml` (optional — see below) |
 

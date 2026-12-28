@@ -46,6 +46,8 @@ scripts/render_cohort_sql.R              step 0 — circe JSON -> OHDSI SQL
 inst/Cohorts.csv                         cohort manifest + rationale
 inst/cohorts/                            circe cohort expressions
 inst/sql/sql_server/                     rendered SQL (CohortGenerator artifact)
+scripts/build_code_lists.R               codes behind each concept set, for the report's phenotype table
+R/extract_report_inputs.R                step 3 — starter: aggregate files the report repo reads
 docs/                                    upstream OHDSI guides + workspace conventions
 CHECKLIST.md                             new study (Path A) / conversion (Path B)
 renv.lock                                Strategus 1.5.0, pinned — 209 packages
@@ -69,8 +71,13 @@ manuscript report — which tables, which figures, the clinical narrative —
 belongs in a sibling repo, `<study>-report`, created from
 [`omop-report-template`](https://github.com/Duke-Vascular-Informatics/omop-report-template)
 and cloned next to this one. It renders from this repo's result artifacts
-only (no database, no VPN, no credentials) via that repo's
-`R/extract_report_inputs.R`-equivalent writing `output/report_inputs/`.
+only (no database, no VPN, no credentials): this repo's
+`R/extract_report_inputs.R` writes them to `output/report_inputs/`.
+
+Every report prints the same first three supplementary tables: source data,
+computable phenotypes with their cross-references, and cohort and variable
+definitions. [docs/PHENOTYPE_DOCUMENTATION.md](docs/PHENOTYPE_DOCUMENTATION.md)
+says what this repo must supply for them.
 
 Create both repos together when starting a new study — see Path A in this
 repo's `CHECKLIST.md` and `omop-report-template`'s own `CHECKLIST.md`.
